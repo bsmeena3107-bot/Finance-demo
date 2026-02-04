@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Premium Finance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Segoe UI,Arial;
+  background:#f4f6f9;
+  color:#222;
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,#002855,#004e92);
+  color:#fff;
+  padding:60px 15px;
+  text-align:center;
+}
+header h1{font-size:28px;margin-bottom:10px}
+header p{font-size:16px}
+.btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:14px 28px;
+  background:#00c853;
+  color:#fff;
+  text-decoration:none;
+  border-radius:40px;
+  font-weight:600;
+}
+
+/* SECTION */
+section{
+  padding:35px 15px;
+}
+h2{text-align:center;color:#003366}
+
+/* CARDS */
+.cards{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.card{
+  background:#fff;
+  padding:22px;
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  text-align:center;
+}
+.card h3{color:#003366}
+
+/* FEATURES */
+.features{
+  background:#fff;
+  border-radius:15px;
+  padding:25px;
+}
+.features li{
+  list-style:none;
+  padding:8px 0;
+}
+
+/* FORM */
+form{
+  background:#fff;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+form input,form select{
+  width:100%;
+  padding:13px;
+  margin:10px 0;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:15px;
+}
+form button{
+  width:100%;
+  padding:15px;
+  background:#003366;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:600;
+}
+
+/* FOOTER */
+footer{
+  background:#002855;
+  color:#fff;
+  text-align:center;
+  padding:15px;
+  font-size:14px;
+}
+
+/* FLOATING BUTTONS */
+.whatsapp,.call{
+  position:fixed;
+  right:15px;
+  padding:14px 20px;
+  border-radius:50px;
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  z-index:999;
+}
+.whatsapp{bottom:20px;background:#25D366}
+.call{bottom:75px;background:#007bff}
+
+/* DESKTOP */
+@media(min-width:768px){
+  header h1{font-size:36px}
+  .cards{flex-direction:row;justify-content:center}
+  section{max-width:1100px;margin:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Fast & Secure Loans</h1>
+  <p>Personal Loan & Bank Style Loan (SBI Type)</p>
+  <a href="#apply" class="btn">Apply Now</a>
+</header>
+
+<section>
+  <h2>Our Loan Services</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Personal Loan</h3>
+      <p>₹50,000 – ₹10,00,000</p>
+      <p>Instant Approval</p>
+      <p>Minimum Documents</p>
+    </div>
+    <div class="card">
+      <h3>Bank Style Loan</h3>
+      <p>Home Loan</p>
+      <p>Business Loan</p>
+      <p>Education Loan</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Why Choose Us</h2>
+  <ul>
+    <li>✔ RBI Guidelines</li>
+    <li>✔ No Hidden Charges</li>
+    <li>✔ Fast Disbursal</li>
+    <li>✔ WhatsApp Support</li>
+  </ul>
+</section>
+
+<section id="apply">
+  <h2>Apply for Loan</h2>
+  <form onsubmit="sendWhatsApp();return false;">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="tel" id="mobile" placeholder="Mobile Number" required>
+    <select id="loan">
+      <option>Personal Loan</option>
+      <option>Bank Style Loan</option>
+    </select>
+    <input type="number" id="amount" placeholder="Loan Amount" required>
+    <input type="text" id="city" placeholder="City" required>
+    <button type="submit">Submit & WhatsApp</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Premium Finance | All Rights Reserved
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a class="whatsapp" href="https://wa.me/919671331075" target="_blank">💬 WhatsApp</a>
+<a class="call" href="tel:9671331075">📞 Call Now</a>
+
+<script>
+function sendWhatsApp(){
+  let msg =
+  "New Loan Application%0A"+
+  "Name: "+name.value+"%0A"+
+  "Mobile: "+mobile.value+"%0A"+
+  "Loan Type: "+loan.value+"%0A"+
+  "Amount: "+amount.value+"%0A"+
+  "City: "+city.value;
+
+  window.open("https://wa.me/919671331075?text="+msg,"_blank");
+}
+</script>
+
+</body>
+</html>
